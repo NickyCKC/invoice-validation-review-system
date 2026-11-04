@@ -19,12 +19,19 @@ $env:TEST_DATABASE_PASSWORD = $settings.testPassword
 $env:MAVEN_OPTS = '-Xmx768m'
 $originalDebug = $env:DEBUG
 $env:DEBUG = 'false'
+function Invoke-Maven([string[]]$MavenArguments) {
+    # Windows PowerShell can turn redirected native stderr into terminating errors.
+    # A native command's exit code, not the presence of warning text, determines success.
+    $ErrorActionPreference = 'Continue'
+    & $maven -B -C -ntp -f "$projectRoot\backend\pom.xml" @MavenArguments
+    if ($LASTEXITCODE -ne 0) { throw "Maven failed with exit code $LASTEXITCODE" }
+}
 try {
     switch ($Task) {
-        'run' { & $maven -B -C -ntp -f "$projectRoot\backend\pom.xml" spring-boot:run }
-        'test' { & $maven -B -C -ntp -f "$projectRoot\backend\pom.xml" verify }
-        'package' { & $maven -B -C -ntp -f "$projectRoot\backend\pom.xml" -DskipTests package }
-        'versions' { & $maven -B -C -ntp -f "$projectRoot\backend\pom.xml" dependency:tree }
+        'run' { Invoke-Maven @('spring-boot:run') }
+        'test' { Invoke-Maven @('verify') }
+        'package' { Invoke-Maven @('-DskipTests', 'package') }
+        'versions' { Invoke-Maven @('dependency:tree') }
     }
     if ($LASTEXITCODE -ne 0) { throw "Maven failed with exit code $LASTEXITCODE" }
 } finally {

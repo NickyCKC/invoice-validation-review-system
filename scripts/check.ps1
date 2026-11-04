@@ -8,7 +8,7 @@ try {
     npm.cmd test
     if ($LASTEXITCODE -ne 0) { throw 'Frontend tests failed' }
     $python = if (Test-Path '.venv\Scripts\python.exe') { '.\.venv\Scripts\python.exe' } else { 'python' }
-    & $python -m unittest evaluation.test_scorer -v
+    & $python -m evaluation.test_scorer
     if ($LASTEXITCODE -ne 0) { throw 'Evaluation checks failed' }
     & $python scripts\check_protocol.py
     if ($LASTEXITCODE -ne 0) { throw 'Reservation checks failed' }
