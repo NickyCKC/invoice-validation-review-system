@@ -4,11 +4,11 @@
 
 This document is the project brief, architecture, roadmap and evidence-based progress record.
 
-**Current state: milestones 1-3 are complete; the Spring Boot/React/PostgreSQL foundation is running and milestone 4 clean-checkout verification is in progress. No invoice processing or model results are claimed.**
+**Current state: milestones 1-4 are complete and locally verified. The React/TypeScript, Spring Boot and PostgreSQL foundation runs locally. No invoice processing or model results are claimed. Milestone 5 has not begun.**
 
 The stack is now React/TypeScript, Java/Spring Boot, PostgreSQL and a Python document worker, selected by the user on November 4, 2026. See [design](docs/design.md), [stack decision](docs/decisions/001-stack-and-boundaries.md) and [dataset audit](docs/data-card.md).
 
-Private repository: https://github.com/NickyCKC/invoice-validation-review-system (visibility verified). Milestones 1-4 are the active batch; milestone 5 has not begun.
+Private repository: https://github.com/NickyCKC/invoice-validation-review-system (visibility verified). The milestones 1-4 walkthrough is [recorded here](docs/walkthrough-1.md) and accompanies this batch's delivery; no user-attended session or approval is claimed.
 
 Current implementation: database-backed GET /api/system and GET /api/health, a local connection/status interface, Flyway migration 1, JPA schema validation and real PostgreSQL tests. Invoice uploads, extraction, accounts, PO comparison and the Python worker are later work. No extraction/model benchmark or final assessment has run.
 
@@ -54,9 +54,9 @@ The project should demonstrate software engineering, applied document AI, reprod
 - Reproducible model comparisons and a frozen final assessment.
 - Browser checks, release packaging, monitoring and backup restoration.
 
-Candidate review outcomes are consistent, discrepancy found, or unable to determine, followed by a separate human review decision. Milestone 1 must finalize the exact names and allowed transitions. Missing evidence must not silently become a successful match.
+Validation outcomes are consistent, discrepancy_found or unable_to_determine, followed by a separate human review decision. Exact names and allowed transitions are specified in [design](docs/design.md). Missing evidence must not silently become a successful match.
 
-The initial scope is one invoice linked to one purchase order, with carefully documented handling of line items and quantities. During milestone 1, decide how partial invoicing and cumulative quantities are represented. If cumulative billing is not implemented, surface that limitation and require review instead of suggesting it has been checked.
+The initial scope is one invoice linked to one purchase order, with documented handling of line items and quantities. Version 1 represents full/partial/unknown billing scope but does not verify cumulative billing or deliveries. Partial/unknown cases explicitly require review, as specified in design.md.
 
 This is a review application using demonstration data. Real bank integration, payment execution, legal/tax compliance certification, a general-purpose ERP, multi-agent orchestration, Kubernetes, and custom foundation-model training are outside the initial scope.
 
@@ -184,7 +184,7 @@ These cases test application rules and workflow correctness. Label them syntheti
 - Do not present model-generated confidence scores as calibrated probabilities without validation.
 - Keep plans, implemented capabilities and measured results distinct. No invented accuracy, time savings, adoption, throughput or deployment claims.
 
-Planned measures, finalized at milestone 3:
+Measures are finalized in [evaluation protocol v1](docs/evaluation-protocol.md); the task summary is:
 
 | Area | Measures |
 | --- | --- |
@@ -205,7 +205,7 @@ Completion requires both implemented behavior and observed acceptance evidence. 
 - [x] 1. Define the application and rules.
 - [x] 2. Acquire and audit the datasets.
 - [x] 3. Establish the evaluation protocol.
-- [ ] 4. Build the application foundation.
+- [x] 4. Build the application foundation.
 - [ ] 5. Complete the first invoice flow.
 - [ ] 6. Implement baseline field extraction.
 - [ ] 7. Add purchase orders and validation rules.

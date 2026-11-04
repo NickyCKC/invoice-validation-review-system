@@ -818,17 +818,6 @@
       ]
     },
     {
-      "coordinate": "com.fasterxml.jackson.dataformat:jackson-dataformat-toml:2.21.4",
-      "scope": "compile",
-      "sha256": "c22e9f650a45d5697116e9beb85cb218792f03d19cf79134e692fe1a65f50cc6",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
-        }
-      ]
-    },
-    {
       "coordinate": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4",
       "scope": "compile",
       "sha256": "2dde4a8f1aad3306c040f56ff40da81c6d58dcef3434c00849c9bce09f56a074",
@@ -1182,24 +1171,24 @@
       ]
     },
     {
-      "coordinate": "org.flywaydb:flyway-core:11.7.2",
+      "coordinate": "org.flywaydb:flyway-core:11.20.3",
       "scope": "compile",
-      "sha256": "ff01fab3bcfd79e9345df191ecf82cbe1f9f65a757266158bd691564b1c1282c",
+      "sha256": "71dc5aba396aa4636f29f2124fe715fa799e6fd8126ce1bcdf162b4166efab4b",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
-          "url": "https://flywaydb.org/licenses/flyway-oss"
+          "url": "https://github.com/flyway/flyway/blob/main/README.txt"
         }
       ]
     },
     {
-      "coordinate": "org.flywaydb:flyway-database-postgresql:11.7.2",
+      "coordinate": "org.flywaydb:flyway-database-postgresql:11.20.3",
       "scope": "compile",
-      "sha256": "1d586e14ea772c75613df2c27ddc20f5c065e8a32283815338611af82e48f9a2",
+      "sha256": "c03f1b2a00fd57ff65df3656f0f18fbe511a82389c6c0b98a3f0a09f9a8cb22f",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
-          "url": "https://flywaydb.org/licenses/flyway-oss"
+          "url": "https://github.com/flyway/flyway/blob/main/README.txt"
         }
       ]
     },

@@ -26,9 +26,9 @@ Read backend/src/main/resources/db/migration/V1__foundation.sql, then SystemCont
 
 ## 5. Start and check it
 
-Use docs/operations.md from the project root. Run npm run db, .\\scripts\\backend.ps1 run, and npm run dev in separate terminals. Open http://127.0.0.1:5175/. Check connection should show Spring Boot/PostgreSQL connected and schema version 1. Reload and confirm the instance ID stays the same. The interface explicitly states that invoice features remain later work.
+Use docs/operations.md from the project root. Run `npm run db`, `.\scripts\backend.ps1 run`, and `npm run dev` in separate terminals. Open http://127.0.0.1:5175/. Check connection should show Spring Boot/PostgreSQL connected and schema version 1. Reload and confirm the instance ID stays the same. The interface explicitly states that invoice features remain later work.
 
-Keep the database running and run .\\scripts\\check.ps1. The checks cover real PostgreSQL, migrations/API responses, UI loading/failure/retry and independent evaluation scoring. Run npm run check:browser with all services running to verify the full connection path and narrow/wide layouts. Stop terminals with Ctrl+C in reverse order. Full commands and expected outputs are in operations.md.
+Keep the database running and run `.\scripts\check.ps1`. The checks cover real PostgreSQL, migrations/API responses, UI loading/failure/retry and independent evaluation scoring. Run `npm run check:browser` with all services running to verify the full connection path and narrow/wide layouts. Stop terminals with Ctrl+C in reverse order. Full commands and expected outputs are in operations.md.
 
 ## 6. Where the batch stops
 
