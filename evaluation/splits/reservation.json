@@ -1,0 +1,22 @@
+{
+  "protocol": "invoice-evaluation-v1",
+  "salt": "invoice-evaluation-v1-2026-11-04",
+  "assessment_observed": false,
+  "counts": {
+    "starter": {
+      "development": 60,
+      "validation": 20,
+      "final": 20
+    },
+    "fatura": {
+      "final": 2000,
+      "development": 6000,
+      "validation": 2000
+    }
+  },
+  "sha256": {
+    "starter-v1.csv": "7820d3e9b68722a1fd4769a0c4c3cb47255cc2132665c3fe7e71c369ee3e656f",
+    "fatura-v1.csv": "1a51f6172c5c0c8963119977ea2fdf929e9aff6beb1031feaa88d7da1bf77e38"
+  },
+  "controlled_cases_sha256": "a5f93e7e19226f425a1d1511aa9851d6274252bad95c999653b1a9efb5175a2e"
+}

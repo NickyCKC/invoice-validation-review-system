@@ -4,7 +4,7 @@
 
 This document is the project brief, planned architecture, roadmap, and progress record for a new implementation session.
 
-**Current state: milestone 1 design is recorded; dataset audit and foundation work are in progress. No invoice application behavior or model results are claimed.**
+**Current state: milestones 1-3 design, dataset audit and evaluation reservation are recorded; application foundation is next. No invoice application behavior or model results are claimed.**
 
 The stack is now React/TypeScript, Java/Spring Boot, PostgreSQL and a Python document worker, selected by the user on November 4, 2026. See [design](docs/design.md), [stack decision](docs/decisions/001-stack-and-boundaries.md) and [dataset audit](docs/data-card.md).
 
@@ -199,7 +199,7 @@ Completion requires both implemented behavior and observed acceptance evidence. 
 
 - [x] 1. Define the application and rules.
 - [x] 2. Acquire and audit the datasets.
-- [ ] 3. Establish the evaluation protocol.
+- [x] 3. Establish the evaluation protocol.
 - [ ] 4. Build the application foundation.
 - [ ] 5. Complete the first invoice flow.
 - [ ] 6. Implement baseline field extraction.
