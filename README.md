@@ -198,7 +198,7 @@ Report synthetic-data results as synthetic-data results. A high score on generat
 Completion requires both implemented behavior and observed acceptance evidence. Mark a milestone complete only when its checks pass and its limitations are recorded.
 
 - [x] 1. Define the application and rules.
-- [ ] 2. Acquire and audit the datasets.
+- [x] 2. Acquire and audit the datasets.
 - [ ] 3. Establish the evaluation protocol.
 - [ ] 4. Build the application foundation.
 - [ ] 5. Complete the first invoice flow.

@@ -1,21 +1,395 @@
 {
   "protocol_version": "controlled-v1",
   "provenance": "Fictional inputs and expected outcomes authored directly from docs/design.md, without calling validation code. No real procurement evidence. A human sign-off is not claimed.",
-  "default_po": {"external_id":"PO-DEMO-01","seller":"Example Supplies","buyer":"Example Buyer","currency":"SGD","billing_scope":"full","lines":[{"line_id":"L1","sku":"P1","description":"Paper boxes","quantity":"10","unit":"box","unit_net_price":"50.00"}]},
-  "default_invoice": {"invoice_no":"INV-DEMO-01","issue_date":"2026-10-01","seller":"Example Supplies","buyer":"Example Buyer","currency":"SGD","billing_scope":"full","lines":[{"sku":"P1","description":"Paper boxes","quantity":"10","unit":"box","unit_net_price":"50.00","net_amount":"500.00","tax_rate":"10","gross_amount":"550.00"}],"subtotal":"500.00","tax":"50.00","total":"550.00"},
+  "default_po": {
+    "external_id": "PO-DEMO-01",
+    "seller": "Example Supplies",
+    "buyer": "Example Buyer",
+    "currency": "SGD",
+    "billing_scope": "full",
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "P1",
+        "description": "Paper boxes",
+        "quantity": "10",
+        "unit": "box",
+        "unit_net_price": "50.00"
+      }
+    ]
+  },
+  "default_invoice": {
+    "invoice_no": "INV-DEMO-01",
+    "issue_date": "2026-10-01",
+    "seller": "Example Supplies",
+    "buyer": "Example Buyer",
+    "currency": "SGD",
+    "billing_scope": "full",
+    "lines": [
+      {
+        "sku": "P1",
+        "description": "Paper boxes",
+        "quantity": "10",
+        "unit": "box",
+        "unit_net_price": "50.00",
+        "net_amount": "500.00",
+        "tax_rate": "10",
+        "gross_amount": "550.00"
+      }
+    ],
+    "subtotal": "500.00",
+    "tax": "50.00",
+    "total": "550.00"
+  },
   "override_semantics": "Each object replaces top-level default fields; lines replaces the complete array. prior_invoice_identity and duplicate_sha256 describe independently seeded history.",
   "cases": [
-    {"id":"correct","invoice_overrides":{},"expected":{"outcome":"consistent","findings":[]},"rationale":"10 x 50 = 500; 10% tax = 50; total 550."},
-    {"id":"quantity","invoice_overrides":{"lines":[{"sku":"P1","description":"Paper boxes","quantity":"12","unit":"box","unit_net_price":"50.00","net_amount":"600.00","tax_rate":"10","gross_amount":"660.00"}],"subtotal":"600.00","tax":"60.00","total":"660.00"},"expected":{"outcome":"discrepancy_found","findings":["QUANTITY_MISMATCH"]},"rationale":"Arithmetic is correct; billed quantity exceeds 10 by 2."},
-    {"id":"price","invoice_overrides":{"lines":[{"sku":"P1","description":"Paper boxes","quantity":"10","unit":"box","unit_net_price":"55.00","net_amount":"550.00","tax_rate":"10","gross_amount":"605.00"}],"subtotal":"550.00","tax":"55.00","total":"605.00"},"expected":{"outcome":"discrepancy_found","findings":["UNIT_PRICE_MISMATCH"]},"rationale":"Billed unit price exceeds 50 by 5."},
-    {"id":"currency","invoice_overrides":{"currency":"USD"},"expected":{"outcome":"discrepancy_found","findings":["CURRENCY_MISMATCH"]},"rationale":"Do not convert or compare cross-currency prices."},
-    {"id":"total","invoice_overrides":{"total":"551.00"},"expected":{"outcome":"discrepancy_found","findings":["TOTAL_MISMATCH"]},"rationale":"500 + 50 = 550, not 551."},
-    {"id":"missing_currency","invoice_overrides":{"currency":null},"expected":{"outcome":"unable_to_determine","findings":["MISSING_CURRENCY"]},"rationale":"Supplier country cannot supply a missing currency."},
-    {"id":"ambiguous_date","invoice_overrides":{"issue_date":"03/07/2026","date_convention":null},"expected":{"outcome":"unable_to_determine","findings":["AMBIGUOUS_DATE"]},"rationale":"No document/source date convention supplied."},
-    {"id":"duplicate_bytes","invoice_overrides":{},"duplicate_sha256":true,"expected":{"outcome":"unable_to_determine","findings":["DUPLICATE_DOCUMENT"]},"rationale":"Return the existing document; no independent invoice created."},
-    {"id":"duplicate_identity","invoice_overrides":{},"prior_invoice_identity":{"seller":"Example Supplies","invoice_no":"INV-DEMO-01","currency":"SGD"},"expected":{"outcome":"unable_to_determine","findings":["SUSPECTED_DUPLICATE"]},"rationale":"Different bytes with the same business identity require review."},
-    {"id":"partial","invoice_overrides":{"billing_scope":"partial"},"expected":{"outcome":"unable_to_determine","findings":["CUMULATIVE_BILLING_UNVERIFIED"]},"rationale":"Version 1 does not prove cumulative billing quantities."},
-    {"id":"missing_unit","invoice_overrides":{"lines":[{"sku":"P1","description":"Paper boxes","quantity":"10","unit":null,"unit_net_price":"50.00","net_amount":"500.00","tax_rate":"10","gross_amount":"550.00"}]},"expected":{"outcome":"unable_to_determine","findings":["MISSING_UNIT"]},"rationale":"SKU alone cannot establish compatible quantity units."},
-    {"id":"missing_and_wrong","invoice_overrides":{"currency":null,"total":"551.00"},"expected":{"outcome":"unable_to_determine","findings":["MISSING_CURRENCY","TOTAL_MISMATCH"]},"rationale":"Missing evidence takes outcome precedence; preserve arithmetic finding."}
+    {
+      "id": "correct",
+      "invoice_overrides": {},
+      "expected": {
+        "outcome": "consistent",
+        "findings": []
+      },
+      "rationale": "10 x 50 = 500; 10% tax = 50; total 550.",
+      "split": "development"
+    },
+    {
+      "id": "quantity",
+      "invoice_overrides": {
+        "lines": [
+          {
+            "sku": "P1",
+            "description": "Paper boxes",
+            "quantity": "12",
+            "unit": "box",
+            "unit_net_price": "50.00",
+            "net_amount": "600.00",
+            "tax_rate": "10",
+            "gross_amount": "660.00"
+          }
+        ],
+        "subtotal": "600.00",
+        "tax": "60.00",
+        "total": "660.00"
+      },
+      "expected": {
+        "outcome": "discrepancy_found",
+        "findings": [
+          "QUANTITY_MISMATCH"
+        ]
+      },
+      "rationale": "Arithmetic is correct; billed quantity exceeds 10 by 2.",
+      "split": "development"
+    },
+    {
+      "id": "price",
+      "invoice_overrides": {
+        "lines": [
+          {
+            "sku": "P1",
+            "description": "Paper boxes",
+            "quantity": "10",
+            "unit": "box",
+            "unit_net_price": "55.00",
+            "net_amount": "550.00",
+            "tax_rate": "10",
+            "gross_amount": "605.00"
+          }
+        ],
+        "subtotal": "550.00",
+        "tax": "55.00",
+        "total": "605.00"
+      },
+      "expected": {
+        "outcome": "discrepancy_found",
+        "findings": [
+          "UNIT_PRICE_MISMATCH"
+        ]
+      },
+      "rationale": "Billed unit price exceeds 50 by 5.",
+      "split": "development"
+    },
+    {
+      "id": "currency",
+      "invoice_overrides": {
+        "currency": "USD"
+      },
+      "expected": {
+        "outcome": "discrepancy_found",
+        "findings": [
+          "CURRENCY_MISMATCH"
+        ]
+      },
+      "rationale": "Do not convert or compare cross-currency prices.",
+      "split": "development"
+    },
+    {
+      "id": "total",
+      "invoice_overrides": {
+        "total": "551.00"
+      },
+      "expected": {
+        "outcome": "discrepancy_found",
+        "findings": [
+          "TOTAL_MISMATCH"
+        ]
+      },
+      "rationale": "500 + 50 = 550, not 551.",
+      "split": "development"
+    },
+    {
+      "id": "missing_currency",
+      "invoice_overrides": {
+        "currency": null
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "MISSING_CURRENCY"
+        ]
+      },
+      "rationale": "Supplier country cannot supply a missing currency.",
+      "split": "development"
+    },
+    {
+      "id": "ambiguous_date",
+      "invoice_overrides": {
+        "issue_date": "03/07/2026",
+        "date_convention": null
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "AMBIGUOUS_DATE"
+        ]
+      },
+      "rationale": "No document/source date convention supplied.",
+      "split": "development"
+    },
+    {
+      "id": "duplicate_bytes",
+      "invoice_overrides": {},
+      "duplicate_sha256": true,
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "DUPLICATE_DOCUMENT"
+        ]
+      },
+      "rationale": "Return the existing document; no independent invoice created.",
+      "split": "development"
+    },
+    {
+      "id": "duplicate_identity",
+      "invoice_overrides": {},
+      "prior_invoice_identity": {
+        "seller": "Example Supplies",
+        "invoice_no": "INV-DEMO-01",
+        "currency": "SGD"
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "SUSPECTED_DUPLICATE"
+        ]
+      },
+      "rationale": "Different bytes with the same business identity require review.",
+      "split": "development"
+    },
+    {
+      "id": "partial",
+      "invoice_overrides": {
+        "billing_scope": "partial"
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "CUMULATIVE_BILLING_UNVERIFIED"
+        ]
+      },
+      "rationale": "Version 1 does not prove cumulative billing quantities.",
+      "split": "development"
+    },
+    {
+      "id": "missing_unit",
+      "invoice_overrides": {
+        "lines": [
+          {
+            "sku": "P1",
+            "description": "Paper boxes",
+            "quantity": "10",
+            "unit": null,
+            "unit_net_price": "50.00",
+            "net_amount": "500.00",
+            "tax_rate": "10",
+            "gross_amount": "550.00"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "MISSING_UNIT"
+        ]
+      },
+      "rationale": "SKU alone cannot establish compatible quantity units.",
+      "split": "development"
+    },
+    {
+      "id": "missing_and_wrong",
+      "invoice_overrides": {
+        "currency": null,
+        "total": "551.00"
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "MISSING_CURRENCY",
+          "TOTAL_MISMATCH"
+        ]
+      },
+      "rationale": "Missing evidence takes outcome precedence; preserve arithmetic finding.",
+      "split": "development"
+    },
+    {
+      "id": "ambiguous_lines",
+      "po_overrides": {
+        "lines": [
+          {
+            "line_id": "L1",
+            "description": "Paper boxes",
+            "quantity": "5",
+            "unit": "box",
+            "unit_net_price": "50.00"
+          },
+          {
+            "line_id": "L2",
+            "description": "Paper boxes",
+            "quantity": "5",
+            "unit": "box",
+            "unit_net_price": "50.00"
+          }
+        ]
+      },
+      "invoice_overrides": {
+        "lines": [
+          {
+            "description": "Paper boxes",
+            "quantity": "10",
+            "unit": "box",
+            "unit_net_price": "50.00",
+            "net_amount": "500.00",
+            "tax_rate": "10",
+            "gross_amount": "550.00"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "AMBIGUOUS_LINE_MATCH"
+        ]
+      },
+      "rationale": "Two identical descriptions without SKU prevent unique row association; do not automatically aggregate.",
+      "split": "development"
+    },
+    {
+      "id": "validation_correct",
+      "split": "validation",
+      "invoice_overrides": {
+        "invoice_no": "INV-VAL-01"
+      },
+      "expected": {
+        "outcome": "consistent",
+        "findings": []
+      },
+      "rationale": "Independent document identity, same hand-checked 500 + 50 = 550 arithmetic."
+    },
+    {
+      "id": "validation_missing_date",
+      "split": "validation",
+      "invoice_overrides": {
+        "issue_date": null
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "MISSING_ISSUE_DATE"
+        ]
+      },
+      "rationale": "A missing required header prevents consistency."
+    },
+    {
+      "id": "validation_partial_and_total",
+      "split": "validation",
+      "invoice_overrides": {
+        "billing_scope": "partial",
+        "total": "549.00"
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "CUMULATIVE_BILLING_UNVERIFIED",
+          "TOTAL_MISMATCH"
+        ]
+      },
+      "rationale": "Keep both unsupported billing and arithmetic findings."
+    },
+    {
+      "id": "final_correct",
+      "split": "final",
+      "invoice_overrides": {
+        "invoice_no": "INV-FINAL-01"
+      },
+      "expected": {
+        "outcome": "consistent",
+        "findings": []
+      },
+      "rationale": "Frozen controlled case; not used for selection."
+    },
+    {
+      "id": "final_missing_seller",
+      "split": "final",
+      "invoice_overrides": {
+        "seller": null
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "MISSING_SELLER"
+        ]
+      },
+      "rationale": "Required party identity is absent."
+    },
+    {
+      "id": "final_unknown_billing",
+      "split": "final",
+      "invoice_overrides": {
+        "billing_scope": "unknown"
+      },
+      "expected": {
+        "outcome": "unable_to_determine",
+        "findings": [
+          "CUMULATIVE_BILLING_UNVERIFIED"
+        ]
+      },
+      "rationale": "Unknown billing scope is not evidence of full billing."
+    },
+    {
+      "id": "final_total_and_currency",
+      "split": "final",
+      "invoice_overrides": {
+        "currency": "EUR",
+        "total": "552.00"
+      },
+      "expected": {
+        "outcome": "discrepancy_found",
+        "findings": [
+          "CURRENCY_MISMATCH",
+          "TOTAL_MISMATCH"
+        ]
+      },
+      "rationale": "Currency differs; 500 + 50 is 550, not 552."
+    }
   ]
 }

@@ -1,0 +1,2 @@
+# BSD-3-Clause; PDF audit only. No OCR/model dependency selected yet.
+pypdf==6.14.2
