@@ -12,6 +12,8 @@ PostgreSQL development launcher: embedded-postgres 18.6.0-beta.19 (MIT wrapper, 
 
 Evidence: official Spring Boot 3.5 system requirements support Java 21; Maven Central publishes 3.5.16. Vite 8 supports installed Node 22.14.0. Tool archives verified against SHA-256/SHA-512. Source licence metadata inspected; dependency inventory records resolved versions and hashes. These choices introduce no paid service.
 
+Compatibility correction observed in the first clean-checkout run: Boot's managed Flyway 11.7.2 warned that PostgreSQL 18 was newer than its supported/tested version 17, despite the migration passing. Pin both Flyway community modules to 11.20.3 through the Maven flyway.version property. Its published PostgreSQLDatabase.java source explicitly recommends no upgrade through major 18; parent POM declares Apache-2.0. Repeat fresh-database migration/integration checks after this change. Source: https://repo.maven.apache.org/maven2/org/flywaydb/flyway-database-postgresql/11.20.3/ and https://documentation.red-gate.com/flyway/reference/database-driver-reference/postgresql-database.
+
 Limitations: current PowerShell tooling is Windows/x64-specific. System package/browser caches may be reused during clean-checkout checks. Spring 3.5 is an explicitly pinned stable line, not a claim that it is the newest major. Recheck dependencies/advisories before a release. Model/production-container selection is outside milestone 4.
 
 Sources: https://docs.spring.io/spring-boot/3.5/system-requirements.html, https://vite.dev/guide/, https://github.com/leinelissen/embedded-postgres, https://www.postgresql.org/about/licence/.
