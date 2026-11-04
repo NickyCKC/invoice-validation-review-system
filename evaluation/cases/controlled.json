@@ -1,0 +1,21 @@
+{
+  "protocol_version": "controlled-v1",
+  "provenance": "Fictional inputs and expected outcomes authored directly from docs/design.md, without calling validation code. No real procurement evidence. A human sign-off is not claimed.",
+  "default_po": {"external_id":"PO-DEMO-01","seller":"Example Supplies","buyer":"Example Buyer","currency":"SGD","billing_scope":"full","lines":[{"line_id":"L1","sku":"P1","description":"Paper boxes","quantity":"10","unit":"box","unit_net_price":"50.00"}]},
+  "default_invoice": {"invoice_no":"INV-DEMO-01","issue_date":"2026-10-01","seller":"Example Supplies","buyer":"Example Buyer","currency":"SGD","billing_scope":"full","lines":[{"sku":"P1","description":"Paper boxes","quantity":"10","unit":"box","unit_net_price":"50.00","net_amount":"500.00","tax_rate":"10","gross_amount":"550.00"}],"subtotal":"500.00","tax":"50.00","total":"550.00"},
+  "override_semantics": "Each object replaces top-level default fields; lines replaces the complete array. prior_invoice_identity and duplicate_sha256 describe independently seeded history.",
+  "cases": [
+    {"id":"correct","invoice_overrides":{},"expected":{"outcome":"consistent","findings":[]},"rationale":"10 x 50 = 500; 10% tax = 50; total 550."},
+    {"id":"quantity","invoice_overrides":{"lines":[{"sku":"P1","description":"Paper boxes","quantity":"12","unit":"box","unit_net_price":"50.00","net_amount":"600.00","tax_rate":"10","gross_amount":"660.00"}],"subtotal":"600.00","tax":"60.00","total":"660.00"},"expected":{"outcome":"discrepancy_found","findings":["QUANTITY_MISMATCH"]},"rationale":"Arithmetic is correct; billed quantity exceeds 10 by 2."},
+    {"id":"price","invoice_overrides":{"lines":[{"sku":"P1","description":"Paper boxes","quantity":"10","unit":"box","unit_net_price":"55.00","net_amount":"550.00","tax_rate":"10","gross_amount":"605.00"}],"subtotal":"550.00","tax":"55.00","total":"605.00"},"expected":{"outcome":"discrepancy_found","findings":["UNIT_PRICE_MISMATCH"]},"rationale":"Billed unit price exceeds 50 by 5."},
+    {"id":"currency","invoice_overrides":{"currency":"USD"},"expected":{"outcome":"discrepancy_found","findings":["CURRENCY_MISMATCH"]},"rationale":"Do not convert or compare cross-currency prices."},
+    {"id":"total","invoice_overrides":{"total":"551.00"},"expected":{"outcome":"discrepancy_found","findings":["TOTAL_MISMATCH"]},"rationale":"500 + 50 = 550, not 551."},
+    {"id":"missing_currency","invoice_overrides":{"currency":null},"expected":{"outcome":"unable_to_determine","findings":["MISSING_CURRENCY"]},"rationale":"Supplier country cannot supply a missing currency."},
+    {"id":"ambiguous_date","invoice_overrides":{"issue_date":"03/07/2026","date_convention":null},"expected":{"outcome":"unable_to_determine","findings":["AMBIGUOUS_DATE"]},"rationale":"No document/source date convention supplied."},
+    {"id":"duplicate_bytes","invoice_overrides":{},"duplicate_sha256":true,"expected":{"outcome":"unable_to_determine","findings":["DUPLICATE_DOCUMENT"]},"rationale":"Return the existing document; no independent invoice created."},
+    {"id":"duplicate_identity","invoice_overrides":{},"prior_invoice_identity":{"seller":"Example Supplies","invoice_no":"INV-DEMO-01","currency":"SGD"},"expected":{"outcome":"unable_to_determine","findings":["SUSPECTED_DUPLICATE"]},"rationale":"Different bytes with the same business identity require review."},
+    {"id":"partial","invoice_overrides":{"billing_scope":"partial"},"expected":{"outcome":"unable_to_determine","findings":["CUMULATIVE_BILLING_UNVERIFIED"]},"rationale":"Version 1 does not prove cumulative billing quantities."},
+    {"id":"missing_unit","invoice_overrides":{"lines":[{"sku":"P1","description":"Paper boxes","quantity":"10","unit":null,"unit_net_price":"50.00","net_amount":"500.00","tax_rate":"10","gross_amount":"550.00"}]},"expected":{"outcome":"unable_to_determine","findings":["MISSING_UNIT"]},"rationale":"SKU alone cannot establish compatible quantity units."},
+    {"id":"missing_and_wrong","invoice_overrides":{"currency":null,"total":"551.00"},"expected":{"outcome":"unable_to_determine","findings":["MISSING_CURRENCY","TOTAL_MISMATCH"]},"rationale":"Missing evidence takes outcome precedence; preserve arithmetic finding."}
+  ]
+}
