@@ -2,13 +2,17 @@
 
 ## Session handoff and current status
 
-This document is the project brief, planned architecture, roadmap, and progress record for a new implementation session.
+This document is the project brief, architecture, roadmap and evidence-based progress record.
 
-**Current state: milestones 1-3 design, dataset audit and evaluation reservation are recorded; application foundation is next. No invoice application behavior or model results are claimed.**
+**Current state: milestones 1-3 are complete; the Spring Boot/React/PostgreSQL foundation is running and milestone 4 clean-checkout verification is in progress. No invoice processing or model results are claimed.**
 
 The stack is now React/TypeScript, Java/Spring Boot, PostgreSQL and a Python document worker, selected by the user on November 4, 2026. See [design](docs/design.md), [stack decision](docs/decisions/001-stack-and-boundaries.md) and [dataset audit](docs/data-card.md).
 
-A local Git repository is initialized. The user authorized a private GitHub repository; creation/push will be verified before the batch is complete. Milestones 1-4 are the active batch. The first walkthrough must finish before milestone 5 begins.
+Private repository: https://github.com/NickyCKC/invoice-validation-review-system (visibility verified). Milestones 1-4 are the active batch; milestone 5 has not begun.
+
+Current implementation: database-backed GET /api/system and GET /api/health, a local connection/status interface, Flyway migration 1, JPA schema validation and real PostgreSQL tests. Invoice uploads, extraction, accounts, PO comparison and the Python worker are later work. No extraction/model benchmark or final assessment has run.
+
+Start and check the application using [PowerShell operations](docs/operations.md). Read [observed verification](docs/verification.md), [evaluation protocol](docs/evaluation-protocol.md), [dependency/version decision](docs/decisions/003-foundation-versions.md) and [first walkthrough](docs/walkthrough-1.md). The first walkthrough checkpoint precedes milestone 5.
 
 ## What we are building
 
@@ -90,7 +94,8 @@ flowchart LR
     W --> F
     W --> P[PDF parsing or OCR]
     P --> E[Baseline or AI extraction]
-    E --> V[Explicit validation and matching rules]
+    E --> D
+    A --> V[Java validation and matching rules]
     V --> D
 ```
 
@@ -111,7 +116,7 @@ Preserve the relationship between a result and its source document, extraction m
 
 ## Dataset plan and evidence so far
 
-Research snapshot: November 3, 2026. Recheck source versions, licensing and contents before adopting them. None of these datasets has been saved in this new folder.
+Historical research snapshot: November 3, 2026. The November 4 acquisition/audit is recorded in [data-card](docs/data-card.md), with source/version/checksum evidence, exact FATURA taxonomy/coverage and limitations. Starter and FATURA are stored only under ignored .local/data. The older research bullets below are not the current audit record.
 
 ### 1. Kaggle starter: High-Quality OCR-Ready Invoice PDFs
 
@@ -247,7 +252,7 @@ Acceptance:
 
 ### Milestone 4: Build the application foundation
 
-Establish the Python backend, React frontend, PostgreSQL connection, migrations, configuration and initial automated checks. Inspect existing local database services and use dedicated project/test databases. Do not modify another project's database or assume its credentials/ports are reusable.
+Establish the Java/Spring Boot backend, React/TypeScript frontend, Python audit/evaluation environment, PostgreSQL connection, Flyway migrations, configuration and initial automated checks. Inspect existing local database services and use dedicated project/test databases. Do not modify another project's database or assume its credentials/ports are reusable.
 
 Acceptance:
 

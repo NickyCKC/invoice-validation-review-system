@@ -40,7 +40,7 @@ def reserve():
     artifacts = {'starter-v1.csv': encoded_csv(sorted(starter, key=lambda r: r['id'])), 'fatura-v1.csv': encoded_csv(sorted(fatura, key=lambda r: r['id']))}
     target = ROOT / 'evaluation/splits'
     target.mkdir(parents=True, exist_ok=True)
-    summary = {'protocol': 'invoice-evaluation-v1', 'salt': SALT, 'assessment_observed': False, 'counts': {name: dict(Counter(row['split'] for row in rows)) for name, rows in [('starter', starter), ('fatura', fatura)]}, 'sha256': {name: hashlib.sha256(raw).hexdigest() for name, raw in artifacts.items()}, 'controlled_cases_sha256': hashlib.sha256((ROOT / 'evaluation/cases/controlled.json').read_bytes()).hexdigest()}
+    summary = {'protocol': 'invoice-evaluation-v1', 'salt': SALT, 'assessment_observed': False, 'counts': {name: dict(Counter(row['split'] for row in rows)) for name, rows in [('starter', starter), ('fatura', fatura)]}, 'sha256': {name: hashlib.sha256(raw).hexdigest() for name, raw in artifacts.items()}, 'controlled_cases_sha256': hashlib.sha256((ROOT / 'evaluation/cases/controlled.json').read_bytes().replace(b'\r\n', b'\n')).hexdigest(), 'controlled_cases_hash_encoding': 'UTF-8 with LF line endings'}
     artifacts['reservation.json'] = (json.dumps(summary, indent=2) + '\n').encode()
     for name, raw in artifacts.items():
         path = target / name

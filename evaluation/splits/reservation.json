@@ -18,5 +18,6 @@
     "starter-v1.csv": "7820d3e9b68722a1fd4769a0c4c3cb47255cc2132665c3fe7e71c369ee3e656f",
     "fatura-v1.csv": "1a51f6172c5c0c8963119977ea2fdf929e9aff6beb1031feaa88d7da1bf77e38"
   },
-  "controlled_cases_sha256": "a5f93e7e19226f425a1d1511aa9851d6274252bad95c999653b1a9efb5175a2e"
+  "controlled_cases_sha256": "59862210c969e3bcefb1b1307af2095dd09e249cbb0bca0aa9314ddbd9f9fb01",
+  "controlled_cases_hash_encoding": "UTF-8 with LF line endings"
 }

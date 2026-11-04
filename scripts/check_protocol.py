@@ -27,7 +27,7 @@ def check():
                 if key.endswith('sha256'):
                     assert seen.setdefault(value, split) == split, 'Duplicate crosses splits'
     cases_path = ROOT / 'evaluation/cases/controlled.json'
-    assert hashlib.sha256(cases_path.read_bytes()).hexdigest() == reservation['controlled_cases_sha256']
+    assert hashlib.sha256(cases_path.read_bytes().replace(b'\r\n', b'\n')).hexdigest() == reservation['controlled_cases_sha256']
     cases = json.loads(cases_path.read_text())['cases']
     assert len({c['id'] for c in cases}) == 20
     assert {s: sum(c['split'] == s for c in cases) for s in ['development', 'validation', 'final']} == {'development': 13, 'validation': 3, 'final': 4}
