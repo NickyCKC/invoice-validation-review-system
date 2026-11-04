@@ -28,10 +28,10 @@ function Invoke-Maven([string[]]$MavenArguments) {
 }
 try {
     switch ($Task) {
-        'run' { Invoke-Maven @('spring-boot:run') }
-        'test' { Invoke-Maven @('verify') }
-        'package' { Invoke-Maven @('-DskipTests', 'package') }
-        'versions' { Invoke-Maven @('dependency:tree') }
+        'run' { Invoke-Maven -MavenArguments @('spring-boot:run') }
+        'test' { Invoke-Maven -MavenArguments @('verify') }
+        'package' { Invoke-Maven -MavenArguments @('-DskipTests', 'package') }
+        'versions' { Invoke-Maven -MavenArguments @('dependency:tree') }
     }
     if ($LASTEXITCODE -ne 0) { throw "Maven failed with exit code $LASTEXITCODE" }
 } finally {
